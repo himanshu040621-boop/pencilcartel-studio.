@@ -1,0 +1,46 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder name inside projects/ (e.g. japan)"
+        required: true
+  push:
+    paths: ["projects/*/RENDER"]
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      project: ${{ steps.p.outputs.project }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          if [ -n "${{ github.event.inputs.project }}" ]; then echo "project=${{ github.event.inputs.project }}" >> $GITHUB_OUTPUT;
+          else echo "project=$(git diff --name-only HEAD~1 HEAD | grep -m1 '/RENDER$' | cut -d/ -f2)" >> $GITHUB_OUTPUT; fi
+  render:
+    needs: setup
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        worker: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: cd engine && npm install --no-audit --no-fund
+      - run: PW_CHROMIUM=$(which google-chrome) bash scripts/chunk.sh "${{ needs.setup.outputs.project }}" ${{ matrix.worker }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.worker }}", path: "out/", retention-days: 1 }
+  finish:
+    needs: [setup, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install numpy
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: out, merge-multiple: true }
+      - run: bash scripts/finish.sh "${{ needs.setup.outputs.project }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "VIDEO-${{ needs.setup.outputs.project }}", path: "out/${{ needs.setup.outputs.project }}.mp4", retention-days: 30 }
