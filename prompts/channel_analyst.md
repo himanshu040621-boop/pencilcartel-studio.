@@ -17,6 +17,21 @@ B) Pick the next 3 videos most likely to break out, with proof, and pick ONE to 
 3. Open Crayon Capital and 4 more similar animated finance channels (find them by searching "animated finance explained", "money history explained"). Note their 10 best videos from the last 12 months, their titles, thumbnail style, length and views.
 4. Search YouTube and Google Trends (US, UK, Canada, past 90 days) for finance topics that are rising.
 
+## Step 1B — Full channel analysis (do this in YouTube Studio → Analytics, "Last 28 days" and "Lifetime")
+Make sure you are logged in to the Google account **jainhimanshu713@gmail.com** and the channel **Pencil Cartel** is selected. If not, stop and tell me.
+1. **Overview:** total views, watch hours, subscribers gained/lost, impressions and CTR, and how each changed vs the 28 days before.
+2. **Content tab:** which videos and Shorts brought the most views, watch time and subscribers. Which videos lost subscribers.
+3. **Audience tab:** new vs returning viewers, top countries, age and gender, "When your viewers are on YouTube" (best upload time), "Other channels your audience watches" and "Other videos your audience watched" (list them all — these are topic ideas).
+4. **Reach tab:** traffic sources (Browse, Suggested, Search, Shorts feed, External) and the top YouTube search terms people used to find me.
+5. **Research tab:** what my viewers and similar viewers are searching for, and any "content gaps" YouTube shows.
+6. **Monetisation progress:** current subscribers and qualified watch hours vs 1,000 / 4,000.
+7. **Channel page:** banner, profile picture, channel description, handle, links, playlists, featured video, home page layout, video watermark, default upload settings. Say what is missing or weak.
+8. **Every video page:** title, description (first 2 lines), tags, chapters, end screen, cards, pinned comment, playlist. Mark what is missing.
+9. **Shorts:** views, viewed vs swiped away %, and whether any Short sent viewers to a long video.
+10. **Upload pattern:** days and times I uploaded, gaps between uploads, and how views changed after each upload.
+
+Give a one-page **Channel Health Score** (out of 100) with a short score for each area above, and say which 3 areas are hurting the most.
+
 ## Step 2 — Diagnose the channel
 For each problem, give: what it is, the evidence (exact numbers), how much it is hurting, and the fix. Check at least:
 - Hook: first 30 seconds vs title/thumbnail promise
